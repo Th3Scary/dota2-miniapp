@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <title>Dota 2 Hero Gallery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">DOTA <span>2</span></div>
+      <div class="topbar-right">
+        <span class="eyebrow">HERO ARCHIVE</span>
+        <span class="status-dot"></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-intro">
+        <p class="eyebrow">THE BATTLE BEGINS</p>
+        <h1>Выбери своего<br><em>героя</em></h1>
+        <p class="intro-copy">Игровые моменты, магия и фразы из твоей коллекции.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Фильтр героев">
+        <button class="tab active" data-filter="all">Все герои</button>
+        <button class="tab" data-filter="favorites">Избранное <span id="favorite-count">0</span></button>
+      </nav>
+
+      <section id="gallery" class="gallery" aria-live="polite"></section>
+
+      <section class="footer-note">
+        <span class="rune">✦</span>
+        <p>CHOOSE YOUR FATE</p>
+        <span class="rune">✦</span>
+      </section>
+    </main>
+  </div>
+
+  <div id="hero-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="modal-panel">
+      <button class="close-button" id="close-modal" aria-label="Закрыть">×</button>
+      <div class="modal-media">
+        <img id="modal-gif" src="" alt="">
+        <div id="media-placeholder" class="media-placeholder hidden">Добавь GIF в папку media</div>
+      </div>
+      <div class="modal-content">
+        <p class="eyebrow" id="modal-subtitle">HERO PROFILE</p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-phrase" class="hero-phrase"></p>
+        <div class="modal-actions">
+          <button id="modal-favorite" class="action-button">☆ В избранное</button>
+          <button id="sound-button" class="action-button sound-button">♫ Звук: выкл.</button>
+        </div>
+        <p class="sound-hint">Звук включается после нажатия и создаётся приложением.</p>
+      </div>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
