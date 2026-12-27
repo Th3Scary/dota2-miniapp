@@ -106,3 +106,281 @@ button { font: inherit; }
   .card-art { height:170px; }
   .card-info { padding:10px; }
 }
+
+/* ===== SMOOTH DOTA 2 ANIMATIONS ===== */
+
+.hero-card {
+  animation: card-enter .65s cubic-bezier(.2,.8,.2,1) both;
+  will-change: transform, opacity;
+}
+
+.hero-card:nth-child(2) { animation-delay: .08s; }
+.hero-card:nth-child(3) { animation-delay: .16s; }
+.hero-card:nth-child(4) { animation-delay: .24s; }
+.hero-card:nth-child(5) { animation-delay: .32s; }
+.hero-card:nth-child(6) { animation-delay: .40s; }
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-art img {
+  transition: transform .8s cubic-bezier(.2,.7,.2,1),
+              filter .5s ease;
+}
+
+@media (hover: hover) {
+  .hero-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
+  }
+
+  .hero-card:hover .card-art img {
+    transform: scale(1.07);
+    filter: brightness(1.08);
+  }
+}
+
+.favorite-star {
+  transition: transform .3s ease,
+              color .3s ease,
+              background .3s ease;
+}
+
+.favorite-star:active {
+  transform: scale(.8);
+}
+
+.favorite-star.is-favorite {
+  animation: favorite-pop .35s ease;
+}
+
+@keyframes favorite-pop {
+  0% { transform: scale(.7); }
+  65% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.modal-backdrop {
+  animation: backdrop-enter .35s ease both;
+}
+
+.modal-panel {
+  animation: modal-enter .45s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes backdrop-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(45px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.action-button,
+.tab,
+.close-button {
+  transition: transform .2s ease,
+              background .25s ease,
+              border-color .25s ease;
+}
+
+.action-button:active,
+.tab:active {
+  transform: scale(.96);
+}
+
+.action-button:hover,
+.tab:hover {
+  border-color: var(--gold);
+  background: rgba(201,166,107,.18);
+}
+
+.close-button:hover {
+  transform: rotate(90deg);
+  border-color: var(--gold);
+}
+
+.status-dot {
+  animation: status-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes status-glow {
+  0%, 100% { box-shadow: 0 0 5px #70c89a; }
+  50% { box-shadow: 0 0 15px #70c89a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ===== DOTA 2: FOR MASHA - ROMANTIC THEME ===== */
+
+:root {
+  --bg: #100b12;
+  --panel: #1c111b;
+  --panel-2: #291522;
+  --gold: #d7a45e;
+  --gold-light: #f3d4a0;
+  --muted: #b7a0ad;
+  --line: rgba(218, 145, 169, .28);
+  --text: #fff0f3;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(153, 35, 75, .30), transparent 42%),
+    radial-gradient(ellipse at 5% 55%, rgba(105, 35, 65, .22), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(117, 54, 35, .15), transparent 45%),
+    var(--bg);
+}
+
+.brand-mark span,
+.hero-intro h1 em {
+  color: #e8a0b7;
+  text-shadow: 0 0 18px rgba(232, 100, 145, .35);
+}
+
+.eyebrow {
+  color: #e8a0b7;
+}
+
+.topbar {
+  border-bottom-color: rgba(218, 145, 169, .35);
+}
+
+.hero-card {
+  background: linear-gradient(145deg, #281522, #171019);
+  border-color: rgba(218, 145, 169, .28);
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .22);
+}
+
+.hero-card:hover {
+  border-color: #df91ae;
+  box-shadow: 0 12px 35px rgba(173, 47, 91, .22);
+}
+
+.card-art {
+  background: linear-gradient(145deg, #462033, #151019);
+}
+
+.card-art .art-fallback {
+  background:
+    radial-gradient(circle, rgba(215, 164, 94, .2), transparent 60%),
+    linear-gradient(135deg, #462033, #151019);
+}
+
+.card-subtitle,
+.rune {
+  color: #e8a0b7;
+}
+
+.card-phrase {
+  color: #d2b9c5;
+}
+
+.favorite-star.is-favorite {
+  color: #ff91b8;
+  border-color: #ff91b8;
+  background: rgba(130, 25, 65, .55);
+  text-shadow: 0 0 12px #ff5d9b;
+}
+
+.tab.active {
+  color: #ffd5e2;
+  border-color: #d77d9e;
+  background: rgba(190, 65, 110, .18);
+}
+
+.tab.active span {
+  color: #e8a0b7;
+}
+
+.modal-panel {
+  background: linear-gradient(145deg, #281522, #151019);
+  border-color: rgba(218, 145, 169, .4);
+  box-shadow: 0 -15px 65px rgba(130, 25, 65, .2);
+}
+
+.modal-content h2 {
+  color: #ffe0e9;
+}
+
+.hero-phrase {
+  color: #e5cbd6;
+}
+
+.action-button {
+  color: #ffd5e2;
+  border-color: rgba(218, 145, 169, .4);
+  background: rgba(190, 65, 110, .13);
+}
+
+.action-button:hover,
+.tab:hover {
+  border-color: #e8a0b7;
+  background: rgba(190, 65, 110, .23);
+}
+
+.close-button:hover {
+  border-color: #e8a0b7;
+}
+
+.footer-note {
+  color: #a98798;
+}
+
+.footer-note::before,
+.footer-note::after {
+  content: "♥";
+  color: #d77d9e;
+  font-size: 13px;
+  text-shadow: 0 0 12px rgba(255, 100, 150, .6);
+}
+
+.status-dot {
+  background: #e88eae;
+  box-shadow: 0 0 12px #e88eae;
+}
+
+@keyframes status-glow {
+  0%, 100% { box-shadow: 0 0 5px #e88eae; }
+  50% { box-shadow: 0 0 16px #ff8bb5; }
+}
+
+/* Нежное свечение карточек */
+@media (hover: hover) {
+  .hero-card:hover .card-art img {
+    filter: brightness(1.12) saturate(1.12);
+  }
+}
+
+/* Адаптация под маленькие экраны */
+@media (max-width: 380px) {
+  .hero-intro h1 {
+    font-size: 38px;
+  }
+}
+
